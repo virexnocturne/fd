@@ -1,0 +1,328 @@
+:root {
+  --ink: #06060c;
+  --rose-glow: #ff8aa2;
+  --rose-soft: rgba(255, 158, 171, 0.55);
+  --gold-soft: rgba(255, 206, 158, 0.38);
+  --text-main: #fff4eb;
+  --text-soft: rgba(243, 227, 215, 0.84);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  color: var(--text-main);
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.forever-page {
+  position: relative;
+  min-height: 100%;
+  isolation: isolate;
+}
+
+.love-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  filter: saturate(0.9) contrast(1.06) brightness(0.44);
+  transform: scale(1.03);
+  z-index: -3;
+  transition: opacity 1100ms ease;
+}
+
+body.video-active .love-video {
+  opacity: 0.34;
+}
+
+body.video-ended .love-video {
+  opacity: 0.27;
+}
+
+.video-shade {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 47%, rgba(255, 116, 138, 0.18), transparent 42%),
+    radial-gradient(circle at 50% 50%, transparent 34%, rgba(5, 6, 11, 0.92) 100%);
+  z-index: -2;
+}
+
+.film-noise {
+  position: fixed;
+  inset: 0;
+  opacity: 0.09;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.25) 0.6px, transparent 0.6px),
+    radial-gradient(rgba(255, 255, 255, 0.2) 0.6px, transparent 0.6px);
+  background-size: 19px 19px, 23px 23px;
+  background-position: 0 0, 15px 12px;
+  z-index: -1;
+  animation: noiseDrift 16s steps(5, end) infinite;
+}
+
+.forever-stage {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 4svh 4.5vw;
+}
+
+.heart-gallery {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100svh;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.heart-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(52vw, 260px);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%) scale(0.75);
+  opacity: 0;
+  filter: blur(16px);
+  background:
+    radial-gradient(circle at 34% 34%, rgba(255, 205, 208, 0.72), transparent 48%),
+    radial-gradient(circle at 66% 34%, rgba(255, 167, 183, 0.68), transparent 48%),
+    radial-gradient(ellipse at 50% 76%, rgba(255, 122, 139, 0.6), transparent 58%);
+  transition: opacity 1200ms ease, transform 1800ms ease;
+  pointer-events: none;
+  z-index: 5;
+}
+
+body.forever-visible .heart-halo {
+  opacity: 0.88;
+  transform: translate(-50%, -50%) scale(1);
+  animation: haloPulse 6.5s ease-in-out infinite;
+}
+
+.nostalgia-photo {
+  position: absolute;
+  left: calc(var(--px) * 1%);
+  top: calc(var(--py) * 1%);
+  width: clamp(72px, 16vw, 148px);
+  margin: 0;
+  padding: 0.42rem 0.42rem 1.15rem;
+  border: 1px solid rgba(255, 244, 224, 0.2);
+  border-radius: 8px;
+  background:
+    linear-gradient(170deg, rgba(255, 246, 230, 0.17), rgba(188, 161, 136, 0.05)),
+    rgba(26, 18, 16, 0.86);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  transform: translate(-50%, -50%) rotate(var(--rot)) scale(calc(0.82 * var(--photo-scale, 1)));
+  transform-origin: center;
+  opacity: 0;
+  overflow: hidden;
+  will-change: transform, opacity;
+  pointer-events: none;
+  animation:
+    photoReveal 1300ms cubic-bezier(0.19, 0.79, 0.2, 0.99) forwards,
+    photoFloat 7.5s ease-in-out infinite;
+  animation-delay: var(--delay), calc(var(--delay) + 1.6s);
+}
+
+.nostalgia-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 8%, rgba(255, 223, 178, 0.14), transparent 36%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0 1px,
+      transparent 1px 3px
+    );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.nostalgia-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 228, 198, 0.2);
+  filter: sepia(0.34) saturate(0.84) contrast(1.07) brightness(0.9);
+}
+
+.nostalgia-photo figcaption {
+  margin: 0.44rem 0 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(237, 220, 195, 0.74);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.forever-message {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) translateY(18px);
+  width: min(84vw, 320px);
+  padding: 0.5rem 0.3rem;
+  text-align: center;
+  opacity: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  transition: opacity 1400ms ease, transform 1500ms ease;
+  z-index: 40;
+}
+
+.forever-message.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) translateY(0);
+}
+
+.forever-kicker {
+  margin: 0 0 0.6rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.forever-message h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 8vw, 2.7rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-shadow:
+    0 0 18px rgba(255, 135, 165, 0.48),
+    0 3px 12px rgba(0, 0, 0, 0.55);
+}
+
+.forever-sub {
+  margin: 0.7rem 0 0;
+  font-size: clamp(0.86rem, 3.8vw, 1.12rem);
+  color: var(--text-soft);
+}
+
+.unmute-hint {
+  position: absolute;
+  bottom: 2.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255, 206, 182, 0.72);
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
+  background: rgba(24, 12, 17, 0.78);
+  color: #fff2e1;
+  font-family: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  z-index: 60;
+}
+
+.unmute-hint[hidden] {
+  display: none;
+}
+
+@keyframes photoReveal {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--rot)) scale(calc(0.76 * var(--photo-scale, 1)));
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--photo-scale, 1));
+  }
+}
+
+@keyframes photoFloat {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--photo-scale, 1)) translateY(0);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) rotate(calc(var(--rot) + 0.8deg)) scale(var(--photo-scale, 1)) translateY(-5px);
+  }
+}
+
+@keyframes haloPulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.98);
+    filter: blur(16px);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.06);
+    filter: blur(13px);
+  }
+}
+
+@keyframes noiseDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(-1.2%, 1.4%, 0);
+  }
+
+  100% {
+    transform: translate3d(1%, -1%, 0);
+  }
+}
+
+@media (min-width: 900px) {
+  .nostalgia-photo {
+    width: clamp(98px, 9vw, 160px);
+  }
+
+  .forever-message {
+    width: min(70vw, 400px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-noise,
+  .nostalgia-photo,
+  .heart-halo {
+    animation: none !important;
+  }
+
+  .forever-message {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .nostalgia-photo {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--photo-scale, 1)) !important;
+  }
+}

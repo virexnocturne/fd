@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08070d">
+  <title>Forever</title>
+  <link rel="stylesheet" href="forever.css">
+</head>
+<body class="forever-body">
+  <main class="forever-page" aria-label="Forever memory page">
+    <video
+      id="loveVideo"
+      class="love-video"
+      src="love.mp4"
+      preload="auto"
+      playsinline
+    ></video>
+
+    <div class="video-shade" aria-hidden="true"></div>
+    <div class="film-noise" aria-hidden="true"></div>
+
+    <section class="forever-stage">
+      <div id="heartHalo" class="heart-halo" aria-hidden="true"></div>
+      <div id="heartGallery" class="heart-gallery" aria-hidden="true"></div>
+
+      <div id="foreverMessage" class="forever-message">
+        <p class="forever-kicker">Virex x Bíborka</p>
+        <h1>iam with you forever.</h1>
+        <p class="forever-sub">No ending. No phase. Only us.</p>
+      </div>
+
+      <button id="unmuteHint" class="unmute-hint" type="button" hidden>
+        Tap once for video sound
+      </button>
+    </section>
+  </main>
+
+  <script src="forever.js"></script>
+</body>
+</html>

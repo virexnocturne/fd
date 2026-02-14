@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06070d">
+  <title>Virex + Bíborka</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="entryGate" class="entry-gate" role="dialog" aria-modal="true" aria-label="Start story">
+    <div class="entry-gate__content">
+      <p class="entry-kicker">Valentine's Day</p>
+      <h1>For Bíborka, from Virex.</h1>
+      <p class="entry-note">Set aside five quiet minutes. Let it play like a film.</p>
+      <button id="enterBtn" class="entry-button" type="button">Enter Story</button>
+    </div>
+  </div>
+
+  <audio
+    id="bgAudio"
+    src="ytmp3free.cc_piano-cover-505-by-arctic-monkeys-youtubemp3free.org.mp3"
+    preload="auto"
+    loop
+    playsinline
+  ></audio>
+
+  <canvas id="dustCanvas" class="dust-canvas" aria-hidden="true"></canvas>
+  <div class="cinema-grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+
+  <aside class="story-meta" aria-hidden="true">
+    <p class="meta-title">Virex -> Bíborka</p>
+    <p id="chapterLabel" class="meta-chapter">Chapter 1 / 8</p>
+    <div class="runtime-track"><span id="runtimeFill"></span></div>
+    <p id="lockLabel" class="lock-label"></p>
+  </aside>
+
+  <main id="story" class="story" aria-label="Long-distance Valentine experience">
+    <!-- Emotional intent: establish distance as geography that still feels personal and alive. -->
+    <section id="distance" class="scene scene-distance" data-scene="1" data-lock="45000">
+      <div class="scene-backdrop" data-parallax="0.05"></div>
+      <div class="scene-inner">
+        <h2 class="title reveal" data-delay="1200">Between India and Hungary</h2>
+        <div class="world-map-wrap reveal" data-delay="3000">
+          <svg id="worldMap" class="world-map" viewBox="0 0 1000 500" aria-label="World map showing India and Hungary">
+            <defs>
+              <filter id="softGlow">
+                <feGaussianBlur stdDeviation="3.5" result="blur"></feGaussianBlur>
+                <feMerge>
+                  <feMergeNode in="blur"></feMergeNode>
+                  <feMergeNode in="SourceGraphic"></feMergeNode>
+                </feMerge>
+              </filter>
+              <linearGradient id="mapFade" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#27355b"></stop>
+                <stop offset="100%" stop-color="#111726"></stop>
+              </linearGradient>
+            </defs>
+
+            <rect x="0" y="0" width="1000" height="500" class="map-sea"></rect>
+            <g class="map-grid">
+              <line x1="0" y1="100" x2="1000" y2="100"></line>
+              <line x1="0" y1="200" x2="1000" y2="200"></line>
+              <line x1="0" y1="300" x2="1000" y2="300"></line>
+              <line x1="0" y1="400" x2="1000" y2="400"></line>
+              <line x1="200" y1="0" x2="200" y2="500"></line>
+              <line x1="400" y1="0" x2="400" y2="500"></line>
+              <line x1="600" y1="0" x2="600" y2="500"></line>
+              <line x1="800" y1="0" x2="800" y2="500"></line>
+            </g>
+
+            <g class="map-continents" fill="url(#mapFade)">
+              <path d="M82 138L149 112L214 128L261 168L249 212L198 238L146 226L95 194Z"></path>
+              <path d="M252 241L285 233L307 268L295 326L272 362L243 336L233 290Z"></path>
+              <path d="M398 125L457 95L539 98L603 124L649 159L695 156L737 184L778 187L825 212L839 250L812 274L776 271L742 293L694 285L664 258L621 271L568 248L548 207L518 190L482 181L453 198L422 181L395 149Z"></path>
+              <path d="M628 276L652 284L676 310L687 348L665 394L624 409L596 380L594 336Z"></path>
+              <path d="M842 318L875 303L918 320L938 349L915 381L875 384L848 361Z"></path>
+            </g>
+
+            <line id="routeLine" x1="553" y1="119" x2="717" y2="189" filter="url(#softGlow)"></line>
+            <circle id="hungaryPoint" class="map-point map-point--hungary" cx="553" cy="119" r="5.5"></circle>
+            <circle id="indiaPoint" class="map-point map-point--india" cx="717" cy="189" r="5.5"></circle>
+            <text x="526" y="104" class="map-label">Hungary</text>
+            <text x="723" y="182" class="map-label">India</text>
+          </svg>
+        </div>
+        <p class="line reveal" data-delay="9000">They say distance is measured in kilometers...</p>
+        <p class="line reveal" data-delay="18000">Ours is measured in heartbeats.</p>
+      </div>
+    </section>
+
+    <!-- Emotional intent: recreate the exact unlikely start, with digital intimacy in a crowded space. -->
+    <section id="met" class="scene scene-met" data-scene="2" data-lock="35000">
+      <div class="scene-backdrop" data-parallax="0.08"></div>
+      <div class="scene-inner">
+        <div class="instagram-frame reveal" data-delay="2600">
+          <div class="instagram-frame__bar">
+            <span></span><span></span><span></span>
+          </div>
+          <p class="instagram-frame__text">Instagram // BMF Thread</p>
+        </div>
+        <div class="memory-strip" aria-label="Old camera memories from chapter two">
+          <figure class="memory-shot memory-shot--left reveal" data-delay="7600">
+            <img class="memory-shot__image" src="insta.jpeg" alt="Instagram memory" loading="lazy">
+            <figcaption class="memory-shot__stamp">first signal // 00:17</figcaption>
+          </figure>
+          <figure class="memory-shot memory-shot--right reveal" data-delay="13800">
+            <img class="memory-shot__image" src="xdd.png" alt="xd memory" loading="lazy">
+            <figcaption class="memory-shot__stamp">you said xd // saved forever</figcaption>
+          </figure>
+        </div>
+        <p class="line reveal" data-delay="8000">Two strangers.</p>
+        <p class="line reveal" data-delay="14000">One BMF thread.</p>
+        <p class="line reveal" data-delay="20000">And somehow... us.</p>
+        <p class="line reveal" data-delay="27000">In all that scrolling noise, your soft little "xd" felt like home.</p>
+      </div>
+    </section>
+
+    <!-- Emotional intent: focus on what survives distance, in concrete human details. -->
+    <section id="love" class="scene scene-love" data-scene="3" data-lock="45000">
+      <div class="scene-backdrop" data-parallax="0.06"></div>
+      <div class="scene-inner">
+        <h2 class="title reveal" data-delay="1800">What Distance Can't Take</h2>
+        <div class="memory-strip memory-strip--chapter-three" aria-label="Old camera memories from chapter three">
+          <figure class="memory-shot memory-shot--left reveal" data-delay="6800">
+            <img class="memory-shot__image" src="voice.jpeg" alt="Memory of your voice" loading="lazy">
+            <figcaption class="memory-shot__stamp">your voice // replayed in my head</figcaption>
+          </figure>
+          <figure class="memory-shot memory-shot--right reveal" data-delay="14800">
+            <img class="memory-shot__image" src="love.jpeg" alt="Memory of our love" loading="lazy">
+            <figcaption class="memory-shot__stamp">all of you // every version</figcaption>
+          </figure>
+        </div>
+        <p class="line reveal" data-delay="7600">Your voice. The one thing I wait for most.</p>
+        <p class="line reveal" data-delay="14000">The way you tell me about your day, and make ordinary hours matter.</p>
+        <p class="line reveal" data-delay="22000">The comfort in your words, especially when the night gets heavy.</p>
+        <p class="line reveal" data-delay="30000">The way you love without conditions.</p>
+        <p class="line reveal" data-delay="36000">You once said you'd love me even if I was hollowed out. That is how I learned what unwavering love sounds like.</p>
+        <p class="line reveal" data-delay="42000">And truthfully, I love everything about you.</p>
+      </div>
+    </section>
+
+    <!-- Emotional intent: shift from ache to warmth through a private name and cultural tenderness. -->
+    <section id="shakar" class="scene scene-shakar" data-scene="4" data-lock="30000">
+      <div class="scene-backdrop" data-parallax="0.1"></div>
+      <div class="scene-inner center-text">
+        <p class="line hero-line reveal" data-delay="6000">I call you Shakar.</p>
+        <p class="line reveal" data-delay="14000">Because sweetness isn't just taste...</p>
+        <p class="line reveal" data-delay="22000">It's how you exist in my life.</p>
+      </div>
+    </section>
+
+    <!-- Emotional intent: acknowledge pain without despair, keeping devotion as the center. -->
+    <section id="hard" class="scene scene-hard" data-scene="5" data-lock="40000">
+      <div class="scene-backdrop" data-parallax="0.07"></div>
+      <div class="scene-inner">
+        <h2 class="title reveal" data-delay="1800">The Hard Part</h2>
+        <p class="line reveal" data-delay="7600">Screens between us.</p>
+        <p class="line reveal" data-delay="14600">Calls that have to end, even when neither of us is done speaking.</p>
+        <p class="line reveal" data-delay="21600">Nights where touch is missing, and only a lit screen stays.</p>
+        <p class="line reveal" data-delay="29600">Sometimes "505" plays in the background, and I still only listen for your voice.</p>
+        <p class="line reveal" data-delay="35600">Distance hurts. But I still choose us, every timezone, every day.</p>
+      </div>
+    </section>
+
+    <!-- Emotional intent: make commitment explicit as a repeated choice, not just a feeling. -->
+    <section id="choice" class="scene scene-choice" data-scene="6" data-lock="30000">
+      <div class="scene-backdrop" data-parallax="0.08"></div>
+      <div class="scene-inner center-text">
+        <p class="line reveal" data-delay="6200">Love across miles is not automatic.</p>
+        <p class="line reveal" data-delay="11200">It is chosen.</p>
+        <div class="choice-box reveal" data-delay="15000">
+          <button id="stayButton" class="choice-button" type="button">Why I stay</button>
+          <div id="stayReveal" class="choice-reveal" aria-live="polite">
+            <p class="choice-line" data-choice-delay="1400">Because even hell feels like heaven with you.</p>
+            <p class="choice-line" data-choice-delay="7200">Because loving you is a decision I make every day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Emotional intent: change palette and language into future certainty and shared destination. -->
+    <section id="future" class="scene scene-future" data-scene="7" data-lock="35000">
+      <div class="scene-backdrop" data-parallax="0.09"></div>
+      <div class="scene-inner center-text">
+        <h2 class="title reveal" data-delay="1800">The Future</h2>
+        <p class="line reveal" data-delay="7400">One day, the distance ends.</p>
+        <p class="line reveal" data-delay="15000">One day, we meet.</p>
+        <p class="line reveal" data-delay="23000">One day, Hawaii.</p>
+        <p class="line reveal" data-delay="31000">No countdowns. No call endings. Just us, in the same sky.</p>
+      </div>
+    </section>
+
+    <!-- Emotional intent: final vow, plain words, no escape route, no ambiguity. -->
+    <section id="promise" class="scene scene-promise" data-scene="8" data-lock="40000">
+      <div class="scene-backdrop" data-parallax="0.06"></div>
+      <div class="scene-inner center-text">
+        <p class="line reveal" data-delay="7000">This isn't a phase.</p>
+        <p class="line reveal" data-delay="15000">This isn't temporary.</p>
+        <p class="line reveal" data-delay="23000">This is forever.</p>
+        <div class="memory-strip memory-strip--promise" aria-label="Old camera promise memory">
+          <figure class="memory-shot memory-shot--center reveal" data-delay="27200">
+            <img class="memory-shot__image" src="marry.jpeg" alt="Promise memory together" loading="lazy">
+            <figcaption class="memory-shot__stamp">future us // no more distance</figcaption>
+          </figure>
+        </div>
+        <p class="line final-line reveal" data-delay="31000">Bíborka, I'm marrying you.</p>
+        <div id="afterPromiseNav" class="after-promise-nav" aria-hidden="true">
+          <a id="nextForeverBtn" class="next-forever-button" href="forever.html">Next</a>
+        </div>
+      </div>
+      <div id="heartBloom" class="heart-bloom" aria-hidden="true"></div>
+      <div id="silenceFade" class="silence-fade" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <noscript>
+    <div class="noscript-note">This story needs JavaScript enabled to play with pacing, motion, and timed reveals.</div>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
